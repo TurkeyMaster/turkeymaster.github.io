@@ -1,4 +1,514 @@
----
-layout: home
-# Index page
----
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sponsor Slots: place your sponsors in every WordPress article</title>
+<meta name="description" content="Sponsor Slots is a free WordPress plugin that places your direct sponsors inside your articles, keeps them spaced apart and labels each one. The Pro add-on counts views and clicks and gives every sponsor a private report.">
+<link rel="canonical" href="https://turkeymaster.github.io/sponsor-slots/">
+<link rel="icon" type="image/png" href="/sponsor-slots/assets/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sponsor Slots for WordPress">
+<meta property="og:description" content="Your sponsors, placed in every article. Spaced apart, labeled, and counted.">
+<meta property="og:url" content="https://turkeymaster.github.io/sponsor-slots/">
+<meta property="og:image" content="https://turkeymaster.github.io/sponsor-slots/assets/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root {
+	color-scheme: light;
+	--page: #eef2f9;
+	--surface: #ffffff;
+	--paper: #fffdf8;
+	--ink: #0e1a36;
+	--ink-2: #4d5a76;
+	--line: #d3dbea;
+	--blue: #1d4ed8;
+	--blue-hover: #1a43b8;
+	--on-blue: #ffffff;
+	--amber: #f59e0b;
+	--amber-wash: #fff3d1;
+	--blue-wash: #e3ebff;
+	--sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	--serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		color-scheme: dark;
+		--page: #0a1122;
+		--surface: #121b35;
+		--paper: #172140;
+		--ink: #e9eefb;
+		--ink-2: #a5b0cc;
+		--line: #2a3760;
+		--blue: #7ea6ff;
+		--blue-hover: #9bbaff;
+		--on-blue: #0a1122;
+		--amber: #fbbf24;
+		--amber-wash: #3b2f10;
+		--blue-wash: #1b2a57;
+	}
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+	html { scroll-behavior: auto; }
+}
+
+body {
+	margin: 0;
+	background: var(--page);
+	color: var(--ink);
+	font: 17px/1.6 var(--sans);
+}
+
+img { max-width: 100%; height: auto; }
+
+a { color: var(--blue); text-underline-offset: 0.18em; }
+
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
+	outline: 3px solid var(--amber);
+	outline-offset: 3px;
+	border-radius: 4px;
+}
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+/* Top bar */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; padding-bottom: 20px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 700; font-size: 1.05rem; text-decoration: none; }
+.brand img { width: 34px; height: 34px; border-radius: 8px; }
+.top nav { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 0.95rem; }
+.top nav a { color: var(--ink-2); text-decoration: none; }
+.top nav a:hover { color: var(--ink); text-decoration: underline; }
+
+/* Buttons */
+.btn {
+	display: inline-block;
+	padding: 0.72em 1.2em;
+	border: 2px solid var(--blue);
+	border-radius: 10px;
+	background: var(--blue);
+	color: var(--on-blue);
+	font: inherit;
+	font-weight: 650;
+	line-height: 1.25;
+	text-align: center;
+	text-decoration: none;
+	cursor: pointer;
+}
+.btn:hover { background: var(--blue-hover); border-color: var(--blue-hover); }
+.btn-quiet { background: transparent; color: var(--blue); }
+.btn-quiet:hover { background: var(--blue-wash); border-color: var(--blue); }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; align-items: start; padding-top: 36px; padding-bottom: 72px; }
+.hero h1 { margin: 0.35em 0 0.4em; font-size: clamp(2.3rem, 5.2vw, 3.7rem); font-weight: 760; line-height: 1.04; letter-spacing: -0.025em; text-wrap: balance; }
+.lead { margin: 0 0 1.4em; max-width: 33em; color: var(--ink-2); font-size: 1.18rem; line-height: 1.55; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.fine { margin: 1.1em 0 0; color: var(--ink-2); font-size: 0.92rem; }
+
+/* Live demo */
+.demo { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); overflow: hidden; }
+.demo-head { padding: 14px 18px 4px; }
+.demo-head h2 { margin: 0; font-size: 1rem; font-weight: 700; }
+.demo-head p { margin: 2px 0 0; color: var(--ink-2); font-size: 0.9rem; }
+.controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; padding: 12px 18px 16px; border-bottom: 1px solid var(--line); }
+.control label { display: flex; justify-content: space-between; gap: 8px; font-size: 0.86rem; font-weight: 600; }
+.control output { color: var(--ink-2); font-weight: 500; font-variant-numeric: tabular-nums; }
+.control input[type="range"] { display: block; width: 100%; margin: 6px 0 0; accent-color: var(--blue); }
+.control-wide { grid-column: 1 / -1; }
+.status { min-height: 2.9em; margin: 0; padding: 10px 18px; border-bottom: 1px solid var(--line); background: var(--page); color: var(--ink-2); font-size: 0.86rem; line-height: 1.45; }
+
+.article { padding: 18px 20px 22px 16px; background: var(--paper); font-family: var(--serif); }
+.article h3 { margin: 0 0 10px 30px; font-size: 1.15rem; line-height: 1.25; }
+.article p { display: grid; grid-template-columns: 22px 1fr; gap: 8px; margin: 0 0 7px; font-size: 0.8rem; line-height: 1.45; }
+.article p span { color: var(--ink-2); font-family: var(--sans); font-size: 0.7rem; font-variant-numeric: tabular-nums; text-align: right; opacity: 0.75; padding-top: 0.15em; }
+
+.slot { margin: 12px 0 14px 30px; font-family: var(--sans); }
+.slot[hidden] { display: none; }
+.slot small { display: block; margin-bottom: 4px; color: var(--ink-2); font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.slot-card { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
+.slot-art { flex: 0 0 auto; width: 58px; height: 42px; border-radius: 6px; }
+.slot-a .slot-art { background: var(--amber); }
+.slot-b .slot-art { background: var(--blue); }
+.slot-a .slot-card { border-color: var(--amber); }
+.slot-b .slot-card { border-color: var(--blue); }
+.slot-text { min-width: 0; }
+.slot-text b { display: block; font-size: 0.82rem; line-height: 1.25; }
+.slot-text i { display: block; color: var(--ink-2); font-size: 0.72rem; font-style: normal; line-height: 1.35; }
+
+/* Sections */
+section { padding: 72px 0; border-top: 1px solid var(--line); }
+section > .wrap > h2 { margin: 0 0 0.35em; font-size: clamp(1.6rem, 3.2vw, 2.2rem); font-weight: 740; line-height: 1.15; letter-spacing: -0.015em; }
+.intro { margin: 0 0 2em; max-width: 40em; color: var(--ink-2); font-size: 1.08rem; }
+
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; margin: 0; padding: 0; list-style: none; }
+.facts li { padding: 18px 0; border-top: 1px solid var(--line); }
+.facts b { display: block; margin-bottom: 2px; font-size: 1.05rem; }
+.facts span { color: var(--ink-2); }
+
+.pro { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+.shot { margin: 0; }
+.shot img { display: block; width: 100%; border: 1px solid var(--line); border-radius: 14px; }
+.shot figcaption { margin-top: 8px; color: var(--ink-2); font-size: 0.88rem; }
+.pro ul { margin: 0; padding: 0; list-style: none; }
+.pro li { padding: 14px 0; border-top: 1px solid var(--line); }
+.pro li:first-child { padding-top: 0; border-top: 0; }
+.pro li b { display: block; }
+.pro li span { color: var(--ink-2); }
+
+/* Pricing */
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 16px; background: var(--surface); overflow: hidden; }
+.plan { display: flex; flex-direction: column; padding: 28px 26px 26px; border-left: 1px solid var(--line); }
+.plan:first-child { border-left: 0; }
+.plan h3 { margin: 0; font-size: 1.1rem; }
+.plan .price { margin: 10px 0 2px; color: var(--ink); font-size: 2.5rem; font-weight: 760; line-height: 1; letter-spacing: -0.02em; }
+.plan .price small { color: var(--ink-2); font-size: 1rem; font-weight: 500; letter-spacing: 0; }
+.plan p { margin: 8px 0 0; color: var(--ink-2); font-size: 0.97rem; }
+.plan .btn { margin-top: auto; }
+.plan p + .btn { margin-top: 22px; }
+.plan .spacer { flex: 1; min-height: 22px; }
+.terms { margin: 22px 0 0; max-width: 52em; color: var(--ink-2); font-size: 0.95rem; }
+
+/* Questions */
+.faq { max-width: 46em; }
+.faq details { border-top: 1px solid var(--line); }
+.faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq summary { padding: 16px 0; font-weight: 650; cursor: pointer; }
+.faq details p { margin: 0 0 18px; color: var(--ink-2); }
+
+footer { padding: 36px 0 56px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 0.93rem; }
+footer p { margin: 0 0 6px; }
+
+@media (max-width: 900px) {
+	.hero, .pro { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+	.hero { padding-bottom: 56px; }
+	.plans { grid-template-columns: minmax(0, 1fr); }
+	.plan { border-left: 0; border-top: 1px solid var(--line); }
+	.plan:first-child { border-top: 0; }
+	section { padding: 56px 0; }
+}
+
+@media (max-width: 600px) {
+	.wrap { padding: 0 16px; }
+	.facts { grid-template-columns: minmax(0, 1fr); }
+	.top nav a.optional { display: none; }
+	.controls { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+	<a class="brand" href="/sponsor-slots/"><img src="/sponsor-slots/assets/icon.png" alt="" width="34" height="34">Sponsor Slots</a>
+	<nav aria-label="On this page">
+		<a class="optional" href="#free">Free plugin</a>
+		<a class="optional" href="#pro">Pro</a>
+		<a href="#pricing">Pricing</a>
+		<a href="#questions">Questions</a>
+	</nav>
+</header>
+
+<main>
+	<div class="wrap hero">
+		<div>
+			<h1>Your sponsors, placed in every article.</h1>
+			<p class="lead">Sponsor Slots is a free WordPress plugin for sites that sell their own sponsorships. Add a sponsor once, say where it goes, and it appears in every matching article, spaced apart from other sponsors and labeled as sponsored.</p>
+			<div class="actions">
+				<a class="btn" href="/sponsor-slots/downloads/sponsor-slots.zip" download>Download the free plugin</a>
+				<a class="btn btn-quiet" href="#pricing">See Pro pricing</a>
+			</div>
+			<p class="fine">Version 1.0.1. Works with WordPress 6.2 and newer. The Pro add-on adds view and click counts and a private report for each sponsor.</p>
+		</div>
+
+		<div class="demo" id="demo">
+			<div class="demo-head">
+				<h2>Try the placement rules</h2>
+				<p>Move the sliders. This is the same logic the plugin runs on your articles.</p>
+			</div>
+			<div class="controls">
+				<div class="control">
+					<label for="pos-a">First sponsor <output id="out-a" for="pos-a">33% down</output></label>
+					<input type="range" id="pos-a" min="5" max="95" step="1" value="33">
+				</div>
+				<div class="control">
+					<label for="pos-b">Second sponsor <output id="out-b" for="pos-b">66% down</output></label>
+					<input type="range" id="pos-b" min="5" max="95" step="1" value="66">
+				</div>
+				<div class="control control-wide">
+					<label for="gap">Paragraphs kept between sponsors <output id="out-gap" for="gap">3</output></label>
+					<input type="range" id="gap" min="1" max="8" step="1" value="3">
+				</div>
+			</div>
+			<p class="status" id="status" aria-live="polite">The first sponsor sits after paragraph 4 and the second after paragraph 8.</p>
+
+			<div class="article" id="article">
+				<h3>What a year of direct sponsors taught us</h3>
+				<p><span>1</span>We stopped running network ads last spring and sold every placement ourselves.</p>
+				<p><span>2</span>The first surprise was how little inventory a small site needs to cover its costs.</p>
+				<p><span>3</span>Two sponsors a month, shown in every article, paid more than a page full of banners.</p>
+				<p><span>4</span>Readers noticed the change too, mostly because pages loaded faster.</p>
+				<div class="slot slot-a" id="slot-a">
+					<small>Sponsored</small>
+					<div class="slot-card"><div class="slot-art"></div><div class="slot-text"><b>Northwind K2 keyboard</b><i>Readers get 15% off this month.</i></div></div>
+				</div>
+				<p><span>5</span>The hard part was never selling. It was keeping every placement where we promised.</p>
+				<p><span>6</span>Pasting a sponsor into each new post by hand works until the day someone forgets.</p>
+				<p><span>7</span>Then an old article goes viral with last quarter's sponsor still sitting in it.</p>
+				<p><span>8</span>So we wrote the rules down: where each sponsor goes, and how far apart they stay.</p>
+				<div class="slot slot-b" id="slot-b">
+					<small>Sponsored</small>
+					<div class="slot-card"><div class="slot-art"></div><div class="slot-text"><b>Harbor Hosting</b><i>Managed WordPress from $9 a month.</i></div></div>
+				</div>
+				<p><span>9</span>A sponsor one third of the way down gets seen. Two stacked together get ignored.</p>
+				<p><span>10</span>Short posts get one sponsor or none, because crowding a 200-word update helps nobody.</p>
+				<p><span>11</span>Every placement carries a plain label, which is the law in most places and fair in all of them.</p>
+				<p><span>12</span>And at renewal time, we send each sponsor their numbers instead of a promise.</p>
+			</div>
+		</div>
+	</div>
+
+	<section id="free">
+		<div class="wrap">
+			<h2>What the free plugin does</h2>
+			<p class="intro">Everything here is free, for as many sponsors as you have. Nothing is locked until you pay.</p>
+			<ul class="facts">
+				<li><b>Places sponsors for you</b><span>Part of the way through the article, after a set paragraph, at the top or at the bottom. It works on old articles and new ones, and never edits your posts.</span></li>
+				<li><b>Keeps sponsors apart</b><span>You choose how many paragraphs must sit between two sponsors. One that cannot fit is left out of that article.</span></li>
+				<li><b>Stays out of the wrong places</b><span>Sponsors go between paragraphs only, never inside a quote, list, table or image caption. Short articles are left alone.</span></li>
+				<li><b>Labels every placement</b><span>Each sponsor gets a "Sponsored" label in your wording, and every sponsor link is marked rel="sponsored nofollow" for search engines.</span></li>
+				<li><b>Shows your own design or ours</b><span>Use the built-in card with an image, headline, text and button, or paste your own HTML or a shortcode.</span></li>
+				<li><b>Follows your rules</b><span>Limit a sponsor to certain categories, keep it out of others, switch sponsors off for one article, or place one by hand with a shortcode.</span></li>
+				<li><b>Stays light</b><span>One small inline stylesheet on your pages. No scripts, no cookies, no tracking, and nothing sent to anyone else. It works with page caching.</span></li>
+				<li><b>Moves you off manual placement</b><span>If you used to paste a sponsor into posts by hand, tell the plugin what to look for and those posts will not show it twice.</span></li>
+			</ul>
+		</div>
+	</section>
+
+	<section id="pro">
+		<div class="wrap">
+			<h2>What Pro adds</h2>
+			<p class="intro">Sponsors renew when they can see what they got. Pro counts it and gives each sponsor a page of their own to look at.</p>
+			<div class="pro">
+				<figure class="shot">
+					<img src="/sponsor-slots/assets/report.png" alt="A sponsor report page showing 33,351 views, 650 clicks and a 1.9% click rate for the last 30 days, with a bar chart of views per day." width="1800" height="1210" loading="lazy">
+					<figcaption>The report page a sponsor sees, shown with sample numbers.</figcaption>
+				</figure>
+				<ul>
+					<li><b>View and click counts</b><span>A view counts once per visit, when at least half of the sponsor is on the reader's screen. Known bots and your own logged-in visits are left out.</span></li>
+					<li><b>A private report link for each sponsor</b><span>Totals, daily charts and a table, for 7, 30 or 90 days or all time. The sponsor sees only their own numbers, and you can replace the link at any time.</span></li>
+					<li><b>Start and end dates</b><span>A sponsor shows through its end date and stops on its own the next day.</span></li>
+					<li><b>Renewal reminders</b><span>An email one week before a sponsorship ends, with the report link ready to forward.</span></li>
+					<li><b>Reports screen and CSV</b><span>Every sponsor side by side in your WordPress admin, with a download for your own records.</span></li>
+					<li><b>No reader data</b><span>Only daily totals are stored. No cookies, no IP addresses, and nothing leaves your site.</span></li>
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<section id="pricing">
+		<div class="wrap">
+			<h2>Pricing</h2>
+			<p class="intro">Start with the free plugin. Add Pro when you want numbers to show your sponsors.</p>
+			<div class="plans">
+				<div class="plan">
+					<h3>Sponsor Slots</h3>
+					<p class="price">$0</p>
+					<p>The full placement plugin, with no limit on sponsors or sites.</p>
+					<div class="spacer"></div>
+					<a class="btn btn-quiet" href="/sponsor-slots/downloads/sponsor-slots.zip" download>Download the free plugin</a>
+				</div>
+				<div class="plan">
+					<h3>Pro for one site</h3>
+					<p class="price">$39 <small>a year</small></p>
+					<p>Counts, sponsor reports, run dates and reminders on one website.</p>
+					<div class="spacer"></div>
+					<a class="btn" href="https://checkout.freemius.com/product/49228/plan/87010/licenses/1/?billing_cycle=annual" data-buy data-licenses="1">Buy Pro for one site</a>
+				</div>
+				<div class="plan">
+					<h3>Pro for five sites</h3>
+					<p class="price">$79 <small>a year</small></p>
+					<p>The same add-on on up to five websites.</p>
+					<div class="spacer"></div>
+					<a class="btn" href="https://checkout.freemius.com/product/49228/plan/87010/licenses/5/?billing_cycle=annual" data-buy data-licenses="5">Buy Pro for five sites</a>
+				</div>
+			</div>
+			<p class="terms">Pro is an add-on, so it needs the free plugin installed. You can ask for a full refund within 14 days, no questions asked. If you stop renewing, Pro keeps working and you stop getting updates and support. Prices are in US dollars, and sales tax or VAT may be added at checkout depending on where you live. Payment and delivery are handled by Freemius.</p>
+		</div>
+	</section>
+
+	<section id="questions">
+		<div class="wrap">
+			<h2>Questions</h2>
+			<div class="faq">
+				<details>
+					<summary>How do I install the free plugin?</summary>
+					<p>Download the zip. In your WordPress admin go to Plugins, then Add New Plugin, then Upload Plugin, choose the zip and activate it. Then go to Sponsor Slots and add your first sponsor.</p>
+				</details>
+				<details>
+					<summary>How do I get Pro after I pay?</summary>
+					<p>You get an email with a download link and a license key. Upload the Pro zip the same way as the free plugin, activate it, and paste in the key. Updates then arrive in your WordPress admin like any other plugin update.</p>
+				</details>
+				<details>
+					<summary>Does it work with caching plugins and CDNs?</summary>
+					<p>Yes. The free plugin shows every visitor the same page, so there is nothing for a cache to get wrong. Pro counts views and clicks with a small script after the page loads, so cached pages are counted too. After a sponsor's end date, clear your cache so cached pages drop it.</p>
+				</details>
+				<details>
+					<summary>Why are views lower than my page views?</summary>
+					<p>A view only counts when the sponsor is actually on screen, and many readers do not scroll that far. Readers who block scripts are not counted either. The number is meant to be one a sponsor can trust.</p>
+				</details>
+				<details>
+					<summary>Will ad blockers hide my sponsors?</summary>
+					<p>Some might. Sponsor Slots uses neutral names in its code and loads no separate ad files, which avoids the most common blocking rules, but no plugin can promise that a blocker will never hide paid content.</p>
+				</details>
+				<details>
+					<summary>Can I use a widget or embed code a sponsor gave me?</summary>
+					<p>Yes. Choose "My own HTML or a shortcode" and paste it in. Script tags are removed for safety, the same way WordPress removes them from posts, so use a shortcode if the sponsor's code needs a script.</p>
+				</details>
+				<details>
+					<summary>What happens if I remove the plugin?</summary>
+					<p>Your articles are untouched, because sponsors are added when a page is displayed and never saved into your posts. Deactivating keeps your sponsors and settings. Deleting the plugin removes them.</p>
+				</details>
+				<details>
+					<summary>How do I get help?</summary>
+					<p>Email <a href="mailto:thehelperman12345@gmail.com">thehelperman12345@gmail.com</a>. Support is by email only.</p>
+				</details>
+			</div>
+		</div>
+	</section>
+</main>
+
+<footer>
+	<div class="wrap">
+		<p>Sponsor Slots is made by <a href="/about/">Zachary Holmes</a>. The plugin and the add-on are licensed under the GPL, version 2 or later.</p>
+		<p>WordPress is a trademark of the WordPress Foundation. Sponsor Slots is not affiliated with it.</p>
+	</div>
+</footer>
+
+<script src="https://checkout.freemius.com/js/v1/"></script>
+<script>
+( function () {
+	'use strict';
+
+	/* Buy buttons: open the Freemius checkout over this page. If its script is blocked, the plain link still works. */
+	var PRODUCT_ID = '49228';
+	var PUBLIC_KEY = 'pk_6532d2c8f7252435640750d409276';
+	var PLAN_ID = '87010';
+	var checkout = null;
+	var options = { product_id: PRODUCT_ID, public_key: PUBLIC_KEY };
+
+	if ( PLAN_ID ) {
+		options.plan_id = PLAN_ID;
+	}
+
+	try {
+		if ( window.FS && window.FS.Checkout ) {
+			checkout = new window.FS.Checkout( options );
+		}
+	} catch ( error ) {
+		checkout = null;
+	}
+
+	Array.prototype.forEach.call( document.querySelectorAll( '[data-buy]' ), function ( button ) {
+		if ( PLAN_ID ) {
+			button.href = 'https://checkout.freemius.com/product/' + PRODUCT_ID + '/plan/' + PLAN_ID + '/licenses/' + button.getAttribute( 'data-licenses' ) + '/?billing_cycle=annual';
+		}
+
+		button.addEventListener( 'click', function ( event ) {
+			if ( ! checkout ) {
+				return;
+			}
+
+			event.preventDefault();
+			checkout.open( {
+				name: 'Sponsor Slots Pro',
+				licenses: parseInt( button.getAttribute( 'data-licenses' ), 10 ),
+				billing_cycle: 'annual'
+			} );
+		} );
+	} );
+
+	/* Live demo: the same placement steps the plugin uses. */
+	var article = document.getElementById( 'article' );
+	var paragraphs = article.querySelectorAll( 'p' );
+	var count = paragraphs.length;
+	var status = document.getElementById( 'status' );
+	var inputs = {
+		a: document.getElementById( 'pos-a' ),
+		b: document.getElementById( 'pos-b' ),
+		gap: document.getElementById( 'gap' )
+	};
+	var slots = [
+		{ key: 'a', name: 'The first sponsor', el: document.getElementById( 'slot-a' ) },
+		{ key: 'b', name: 'The second sponsor', el: document.getElementById( 'slot-b' ) }
+	];
+
+	function plan( gap ) {
+		var wanted = slots.map( function ( slot, order ) {
+			var target = Math.round( count * Number( inputs[ slot.key ].value ) / 100 );
+
+			return { target: Math.max( 1, Math.min( count - 1, target ) ), order: order, slot: slot };
+		} );
+		var previous = null;
+
+		wanted.sort( function ( x, y ) {
+			return x.target === y.target ? x.order - y.order : x.target - y.target;
+		} );
+
+		wanted.forEach( function ( item ) {
+			var target = item.target;
+
+			if ( null !== previous && target - previous < gap ) {
+				target = previous + gap;
+			}
+
+			item.asked = item.target;
+			item.placed = target >= 1 && target <= count - 1 ? target : 0;
+
+			if ( item.placed ) {
+				previous = target;
+			}
+		} );
+
+		return wanted;
+	}
+
+	function render() {
+		var gap = Number( inputs.gap.value );
+		var result = plan( gap );
+		var notes = [];
+
+		document.getElementById( 'out-a' ).textContent = inputs.a.value + '% down';
+		document.getElementById( 'out-b' ).textContent = inputs.b.value + '% down';
+		document.getElementById( 'out-gap' ).textContent = String( gap );
+
+		result.forEach( function ( item ) {
+			var slot = item.slot;
+
+			if ( ! item.placed ) {
+				slot.el.hidden = true;
+				notes.push( slot.name + ' is left out of this article, because there is no room for it without crowding the other one.' );
+				return;
+			}
+
+			slot.el.hidden = false;
+			paragraphs[ item.placed - 1 ].insertAdjacentElement( 'afterend', slot.el );
+			notes.push( slot.name + ' sits after paragraph ' + item.placed + ( item.placed !== item.asked ? ', moved down from ' + item.asked + ' to keep the gap' : '' ) + '.' );
+		} );
+
+		status.textContent = notes.join( ' ' );
+	}
+
+	[ inputs.a, inputs.b, inputs.gap ].forEach( function ( input ) {
+		input.addEventListener( 'input', render );
+	} );
+
+	render();
+}() );
+</script>
+</body>
+</html>
