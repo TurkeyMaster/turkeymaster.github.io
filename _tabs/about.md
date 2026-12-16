@@ -1,7 +1,7 @@
 ---
 # the default layout is 'page'
 icon: fas fa-info-circle
-order: 4
+order: 5
 ---
 
 I'm **Zachary Holmes**, better known online as **Big-Z** or **TurkeyMaster**. I'm a games journalist, C++ developer, and reverse engineer. I run a gaming news site by day and take apart Windows software by night.
@@ -27,6 +27,7 @@ If you maintain software I've written about and want to talk about a finding, op
 - **Published [TIDEBREAK](https://github.com/TurkeyMaster)** on Steam (Oct 2026), TheBigBois' first publishing credit
 - **Built LaunchRivals**, a Steam launch-planning tool for indie developers
 - **Build and run web platforms**, including payment, rewards, and marketplace systems
+- **Built [Sponsor Slots](/sponsor-slots/)**, a WordPress plugin that places direct sponsors inside articles, with a paid add-on for sponsor reports
 - **A.A.S. in Cyber Operations** (Coastline Community College), **B.A.** (CSU Chico), and about 18 IT and security certifications
 
 ## Tools I use
