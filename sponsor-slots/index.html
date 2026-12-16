@@ -327,14 +327,14 @@ footer p { margin: 0 0 6px; }
 					<p class="price">$39 <small>a year</small></p>
 					<p>Counts, sponsor reports, run dates and reminders on one website.</p>
 					<div class="spacer"></div>
-					<a class="btn" href="https://checkout.freemius.com/product/49228/" data-buy data-licenses="1">Buy Pro for one site</a>
+					<a class="btn" href="https://checkout.freemius.com/product/49228/plan/87010/licenses/1/?billing_cycle=annual" data-buy data-licenses="1">Buy Pro for one site</a>
 				</div>
 				<div class="plan">
 					<h3>Pro for five sites</h3>
 					<p class="price">$79 <small>a year</small></p>
 					<p>The same add-on on up to five websites.</p>
 					<div class="spacer"></div>
-					<a class="btn" href="https://checkout.freemius.com/product/49228/" data-buy data-licenses="5">Buy Pro for five sites</a>
+					<a class="btn" href="https://checkout.freemius.com/product/49228/plan/87010/licenses/5/?billing_cycle=annual" data-buy data-licenses="5">Buy Pro for five sites</a>
 				</div>
 			</div>
 			<p class="terms">Pro is an add-on, so it needs the free plugin installed. You can ask for a full refund within 14 days, no questions asked. If you stop renewing, Pro keeps working and you stop getting updates and support. Prices are in US dollars, and sales tax or VAT may be added at checkout depending on where you live. Payment and delivery are handled by Freemius.</p>
@@ -375,7 +375,7 @@ footer p { margin: 0 0 6px; }
 				</details>
 				<details>
 					<summary>How do I get help?</summary>
-					<p>Email <a href="mailto:zachary@thebigbois.com">zachary@thebigbois.com</a>. Support is by email only.</p>
+					<p>Email <a href="mailto:thehelperman12345@gmail.com">thehelperman12345@gmail.com</a>. Support is by email only.</p>
 				</details>
 			</div>
 		</div>
@@ -397,7 +397,7 @@ footer p { margin: 0 0 6px; }
 	/* Buy buttons: open the Freemius checkout over this page. If its script is blocked, the plain link still works. */
 	var PRODUCT_ID = '49228';
 	var PUBLIC_KEY = 'pk_6532d2c8f7252435640750d409276';
-	var PLAN_ID = ''; // Put the Pro plan ID from Freemius between the quotes, for example '12345'.
+	var PLAN_ID = '87010';
 	var checkout = null;
 	var options = { product_id: PRODUCT_ID, public_key: PUBLIC_KEY };
 
@@ -425,7 +425,7 @@ footer p { margin: 0 0 6px; }
 
 			event.preventDefault();
 			checkout.open( {
-				title: 'Sponsor Slots Pro',
+				name: 'Sponsor Slots Pro',
 				licenses: parseInt( button.getAttribute( 'data-licenses' ), 10 ),
 				billing_cycle: 'annual'
 			} );
